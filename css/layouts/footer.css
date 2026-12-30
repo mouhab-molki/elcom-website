@@ -1,0 +1,113 @@
+/* الفوتر — خلفية بترولية داكنة مع مجموعات روابط واضحة. */
+
+.site-footer {
+  background: var(--palette-petrol-950);
+  color: var(--color-dark-text);
+  padding-block: clamp(56px, 7vw, 88px) var(--space-5);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(36px, 5vw, 56px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-footer__brand img {
+  height: 52px;
+  width: auto;
+}
+
+.site-footer__brand p {
+  margin-top: var(--space-4);
+  max-width: 34ch;
+  color: var(--color-dark-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+.site-footer__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--palette-white);
+  margin-bottom: var(--space-4);
+}
+
+.site-footer__list {
+  display: grid;
+  gap: 2px;
+}
+
+.site-footer__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: var(--text-sm);
+  color: var(--color-dark-text-muted);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.site-footer__list a:hover {
+  color: var(--palette-lime-400);
+}
+
+.site-footer__list .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding-top: var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--color-dark-text-muted);
+}
+
+.site-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.site-footer__socials a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-dark-text);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.site-footer__socials a:hover {
+  background: var(--palette-lime-500);
+  border-color: var(--palette-lime-500);
+  color: var(--palette-petrol-950);
+}
+
+.site-footer__socials .icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 960px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}

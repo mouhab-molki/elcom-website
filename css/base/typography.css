@@ -1,0 +1,83 @@
+/* أدوار الخطوط. الأحجام تبقى ضمن متغيرات الحجم تحت --text-display. */
+
+.display {
+  font-size: var(--text-display);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: var(--text-3xl);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.section-lead {
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.section--dark .section-lead,
+.hero .section-lead {
+  color: var(--color-dark-text-muted);
+}
+
+.card-title {
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.text-sm {
+  font-size: var(--text-sm);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.section--dark .text-muted,
+.hero .text-muted {
+  color: var(--color-dark-text-muted);
+}
+
+/* المحتوى الرقمي يبقى مقروءاً داخل النص العربي. */
+.num {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+/* الأسماء اللاتينية للعلامات والمنتجات لا تُعكس. */
+.latin {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* التواريخ تبقى من اليسار لليمين (يوم/شهر/سنة) داخل النص العربي. */
+.date {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+p {
+  max-width: 68ch;
+}
+
+p.wide {
+  max-width: none;
+}
