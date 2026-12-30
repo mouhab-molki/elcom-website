@@ -1,0 +1,1 @@
+(function(){try{var p=localStorage.getItem('elcom-lang');if(!p)return;var en=/\/en\//.test(location.pathname);var f=location.pathname.split('/').pop()||'index.html';if(p==='en'&&!en){location.replace('en/'+f);}else if(p==='ar'&&en){location.replace('../'+f);}}catch(e){}})();
