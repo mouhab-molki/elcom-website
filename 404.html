@@ -19,6 +19,21 @@
   document.write('<base href="' + base + '">');
 })();
 </script>
+    <script>
+      /* توجيه صفحات /en/ إلى 404 إنكليزي. */
+      (function () {
+        try {
+          if (location.pathname.indexOf('/en/') !== -1) {
+            var base = '/';
+            if (location.hostname.endsWith('github.io')) {
+              var seg = location.pathname.split('/')[1];
+              if (seg) base = '/' + seg + '/';
+            }
+            window.location.replace(base + 'en/404.html');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
 
     <script>
