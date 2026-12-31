@@ -3,6 +3,7 @@ import {
   getCities,
   getAvailableGates,
   getPointsOfSale,
+  trackOrder,
 } from '../services/index.js';
 import { AsyncRegion } from './async-region.js';
 const isEn = document.documentElement.lang === 'en';
@@ -26,6 +27,15 @@ const WIDGETS = {
     emptyTitle: isEn ? 'No matching gates' : 'لا توجد بوابات مطابقة',
     emptyText: isEn ? 'Try another province or adjust the search.' : 'جرّب محافظة أخرى أو عدّل عبارة البحث.',
     liveNote: isEn ? 'Source: E-LCOM available gates service.' : 'المصدر: خدمة البوابات المتوفرة في E-LCOM.',
+  },
+  order: {
+    load: ({ phone, signal }) => trackOrder({ phone, signal }),
+    needsCity: false,
+    columns: isEn ? ['Name', 'Phone', 'Status'] : ['الاسم', 'رقم الهاتف', 'الحالة'],
+    tableCaption: isEn ? 'Order tracking result' : 'نتيجة متابعة الطلب',
+    emptyTitle: isEn ? 'No matching order' : 'لا يوجد طلب مطابق',
+    emptyText: isEn ? 'Check the landline number you entered and try again.' : 'تأكد من رقم الهاتف الأرضي الذي أدخلته ثم أعد المحاولة.',
+    liveNote: isEn ? 'Source: E-LCOM order tracking service.' : 'المصدر: خدمة متابعة الطلبات في E-LCOM.',
   },
 };
 
@@ -76,6 +86,11 @@ function initWidget(root) {
         title: isEn ? 'Choose a province first' : 'اختر المحافظة أولاً',
         text: isEn ? 'Choose a province from the list to show available gates in its centrals.' : 'اختر محافظة من القائمة لعرض البوابات المتوفرة في مقاسمها.',
       });
+    } else {
+      region.idle({
+        title: isEn ? 'Track subscription order' : 'متابعة طلب الاشتراك',
+        text: isEn ? 'Enter the landline number, then click track to show the order status.' : 'أدخل رقم الهاتف الأرضي، ثم اضغط متابعة لعرض حالة الطلب.',
+      });
     }
   };
 
@@ -90,6 +105,30 @@ function initWidget(root) {
       return;
     }
 
+    if (!config.needsCity && !value) {
+      if (input) {
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+      }
+      region.idle({
+        title: isEn ? 'Enter the landline number' : 'أدخل رقم الهاتف الأرضي',
+        text: isEn ? 'Enter the landline number to track the subscription order or status.' : 'أدخل رقم الهاتف الأرضي لمتابعة طلب الاشتراك أو حالة الاشتراك.',
+      });
+      return;
+    }
+
+    if (!config.needsCity && !/^0[0-9]{2}-[0-9]{6,7}$/.test(value)) {
+      if (input) {
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+      }
+      region.idle({
+        title: isEn ? 'Invalid landline number' : 'رقم هاتف غير صحيح',
+        text: isEn ? 'The number must include the province code and the landline number separated by a dash, e.g. ‎011-1234567.' : 'الرقم يجب ان يضم نداء المحافظة والرقم الارضي وبينهم اشارة - كالتالي ‎011-1234567',
+      });
+      return;
+    }
+
     if (input) input.removeAttribute('aria-invalid');
 
     if (lookupController) lookupController.abort();
@@ -99,11 +138,15 @@ function initWidget(root) {
     region.loading(
       type === 'points'
         ? (isEn ? 'Searching for sales points…' : 'جارٍ البحث عن نقاط البيع…')
-        : (isEn ? 'Searching for gates…' : 'جارٍ البحث عن البوابات…'),
+        : type === 'gates'
+          ? (isEn ? 'Searching for gates…' : 'جارٍ البحث عن البوابات…')
+          : (isEn ? 'Tracking order…' : 'جارٍ متابعة الطلب…'),
     );
 
     try {
-      const params = { cityId, filter: value, signal: lookupController.signal };
+      const params = config.needsCity
+        ? { cityId, filter: value, signal: lookupController.signal }
+        : { phone: value, signal: lookupController.signal };
 
       const result = await config.load(params);
 
@@ -182,7 +225,12 @@ function initWidget(root) {
     });
   }
 
-  loadCities();
+  if (config.needsCity) {
+    loadCities();
+  } else {
+    setEnabled(true);
+    showInitial();
+  }
 }
 
 export function initDataWidgets() {

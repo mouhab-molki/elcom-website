@@ -50,8 +50,9 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset-block-start: 18%;
-  inset-inline-end: -12%;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
   width: min(46vw, 520px);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -673,7 +674,7 @@
   max-width: 56ch;
 }
 
-.timeline {
+ol.timeline {
   position: relative;
   display: grid;
   gap: var(--space-5);
@@ -869,12 +870,14 @@ html[dir="ltr"] .contact__grid > * {
   background: var(--color-border);
 }
 
+
+
 .contact-channel {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 12px;
   padding: 18px;
-  background: var(--color-surface);
+  background: var(--palette-mist-100);
 }
 
 .contact-channel__icon {
@@ -923,7 +926,7 @@ html[dir="ltr"] .contact__grid > * {
 }
 
 :root[data-theme="dark"] .contact-channel {
-  background: var(--color-surface);
+  background: #11163F;
 }
 
 :root[data-theme="dark"] .contact-channel__label {

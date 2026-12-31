@@ -1,4 +1,4 @@
-// نقاط النهاية — خريطة مطابقة لعقد wsCallAPI.php (type 1,2,3).
+// نقاط النهاية — خريطة مطابقة لعقد wsCallAPI.php (type 1,2,3,5).
 export const ENDPOINTS = Object.freeze({
   cities: Object.freeze({
     name: 'cities',
@@ -19,6 +19,15 @@ export const ENDPOINTS = Object.freeze({
     build: ({ cityId = '', filter = '' } = {}) => ({
       cityId,
       vFilter: filter,
+    }),
+  }),
+  order: Object.freeze({
+    name: 'order',
+    type: 5,
+    build: ({ phone = '', cityId = '', filter = '' } = {}) => ({
+      cityId,
+      vFilter: filter,
+      tel: phone,
     }),
   }),
 });

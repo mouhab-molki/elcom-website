@@ -169,7 +169,7 @@
           </ol>
         </nav>
         <h1 id="page-title">ADSL Internet</h1>
-        <p class="page-hero__lead">Internet service over ADSL asymmetric circuits, at speeds from <span class="ltr" dir="ltr">512 Kb/s</span> up to <span class="ltr" dir="ltr">16 Mb/s</span>. This page includes service information, prices, subscription method, payment method, available portals.</p>
+        <p class="page-hero__lead">Internet service over ADSL asymmetric circuits, at speeds from <span class="ltr" dir="ltr">512 Kb/s</span> up to <span class="ltr" dir="ltr">16 Mb/s</span>. This page includes service information, prices, subscription method, payment method, available portals, and tracking orders.</p>
 </div>
     </section>
 
@@ -183,6 +183,7 @@
             <li><a href="#subscribe">Subscription method</a></li>
             <li><a href="#payment">Payment method</a></li>
             <li><a href="#gates">Available portals</a></li>
+            <li><a href="#orders">Track orders</a></li>
           </ul>
         </nav>
 
@@ -234,11 +235,11 @@
             </div>
 
             <div class="table-block">
-              <h3>Recharge cards for additional consumption</h3>
-              <p class="table-sub">Recharge cards are offered to maintain the same connection speed, as follows:</p>
+              <h3>Extra Volume Packages</h3>
+              <p class="table-sub">Extra packages to maintain your port speed as follows:</p>
               <div class="table-wrap" style="max-width: 560px">
                 <table class="data-table" style="min-width: 0">
-                  <caption class="visually-hidden">Prices for additional consumption balance recharge cards</caption>
+                  <caption class="visually-hidden">Prices for Extra Volume Packages</caption>
                   <thead>
                     <tr>
                       <th scope="col">Consumption volume</th>
@@ -308,7 +309,7 @@
               </ol>
             </div>
 
-            <div class="callout">
+            <div class="callout callout--accent">
               <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
               <p>Company headquarters: Damascus — Arnous Square — Hadara Institute Building — First Floor. <a href="https://www.google.com/maps?q=33.5219352,36.2897155&amp;z=17&amp;hl=en" target="_blank" rel="noopener">Show location on map</a></p>
             </div>
@@ -445,6 +446,31 @@
                 </div>
                 <button class="btn btn--solid" type="submit" data-widget-submit disabled>
                   Search
+                  <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                </button>
+              </form>
+              <div class="tool-panel__results" data-widget-results></div>
+            </div>
+          </section>
+
+          <section class="content-block" id="orders" data-reveal>
+            <p class="content-eyebrow">Track orders</p>
+            <h2>Track your request</h2>
+            <div class="prose">
+              <p>To track your subscription order or status, enter the phone number (province code-number). Example: <span class="ltr" dir="ltr">011-1234567</span>.</p>
+            </div>
+
+            <div class="tool-panel" data-widget="order">
+              <div class="tool-panel__head">
+                <h3 class="tool-panel__title">Track your subscription order or status</h3>
+              </div>
+              <form class="lookup-form lookup-form--single" data-widget-form novalidate>
+                <div class="field">
+                  <label class="field__label" for="order-phone">Landline phone number</label>
+                  <input class="control" id="order-phone" name="tel" type="tel" inputmode="tel" pattern="0[0-9]{2}-[0-9]{6,7}" placeholder="Example: ‎011-1234567" data-widget-input required>
+                </div>
+                <button class="btn btn--solid" type="submit" data-widget-submit>
+                  Track
                   <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
                 </button>
               </form>

@@ -25,7 +25,7 @@
 }
 
 .data-table thead th {
-  background: var(--color-surface-muted);
+  background: var(--color-surface);
   color: var(--color-text-secondary);
   font-size: var(--text-xs);
   font-weight: 600;

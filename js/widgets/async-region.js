@@ -62,7 +62,7 @@ export class AsyncRegion {
     text.textContent =
       error && typeof error.userMessage === 'string'
         ? error.userMessage
-        : (isEn ? 'Could not complete the request. Try again.' : 'تعذّر إكمال الطلب. أعد المحاولة.');
+        : (isEn ? 'Could not complete the request. Try again.' : 'يوجد مشكلة بالاتصال بالخادم. يرجى اعادة المحاولة لاحقاً وشكراً.');
 
     if (typeof onRetry === 'function') {
       const button = document.createElement('button');
