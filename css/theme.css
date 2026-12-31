@@ -41,18 +41,25 @@
 /* متغيرات الوضع الليلي */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-page: #051e2d;
-  --color-surface: #08283b;
-  --color-surface-muted: #0c3249;
-  --color-text: #eef5fa;
-  --color-text-secondary: #c7d8e4;
-  --color-text-muted: #9db4c5;
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-border-strong: rgba(255, 255, 255, 0.24);
-  --color-action: #7cc4f2;
-  --color-action-strong: #a9dfff;
-  --color-row-hover: #0c3047;
-  --focus-ring: var(--palette-lime-400);
+  --color-page: #11163F;
+  --color-page-alt: #151A45;
+  --color-surface: #171D46;
+  --color-surface-muted: #1B214C;
+  --color-text: #EEF2FF;
+  --color-text-secondary: #C2CAE0;
+  --color-text-muted: #929DBD;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-action: #7CC4F2;
+  --color-action-strong: #A9DFFF;
+  --color-accent: #94D60A;
+  --color-accent-strong: #A9E42F;
+  --color-row-hover: #202653;
+  --focus-ring: #A9E42F;
+}
+
+:root[data-theme="dark"] .section--white {
+  background: var(--color-page-alt);
 }
 
 /* تعديلات المكونات للوضع الليلي */
@@ -93,7 +100,7 @@
 }
 
 :root[data-theme="dark"] .skeleton__line {
-  background: linear-gradient(90deg, #0c3047 25%, #123c55 50%, #0c3047 75%);
+  background: linear-gradient(90deg, #1B214C 25%, #242b5c 50%, #1B214C 75%);
   background-size: 200% 100%;
 }
 

@@ -1,7 +1,7 @@
 /* الفوتر — خلفية بترولية داكنة مع مجموعات روابط واضحة. */
 
 .site-footer {
-  background: var(--palette-petrol-950);
+  background: #101349;
   color: var(--color-dark-text);
   padding-block: clamp(56px, 7vw, 88px) var(--space-5);
 }

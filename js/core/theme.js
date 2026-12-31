@@ -40,7 +40,7 @@ export function initTheme() {
     });
 
     if (meta) {
-      meta.setAttribute('content', isDark ? '#051e2d' : '#042030');
+      meta.setAttribute('content', '#101349');
     }
   }
 
