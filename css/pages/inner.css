@@ -180,6 +180,15 @@
   border-top: 1px solid var(--color-border);
 }
 
+/* صفحات الخدمات (adsl, tv, business) ومن نحن: تقليل المسافة بين الأقسام. */
+body[data-page="adsl"] .content-block + .content-block,
+body[data-page="tv"] .content-block + .content-block,
+body[data-page="business"] .content-block + .content-block,
+body[data-page="about"] .content-block + .content-block {
+  padding-top: clamp(20px, 2.5vw, 32px);
+  padding-bottom: 0;
+}
+
 .content-block > h2 {
   font-size: clamp(1.5rem, 2.6vw, 2.05rem);
   line-height: 1.3;
