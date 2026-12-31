@@ -44,19 +44,8 @@ export function initTheme() {
     }
   }
 
-  // البداية: الاختيار المحفوظ، وإلا إعداد الجهاز.
-  apply(getSaved() || (media.matches ? 'dark' : 'light'));
-
-  // متابعة الجهاز فقط ما دام لم يحفظ اختياراً.
-  const onMediaChange = (event) => {
-    if (getSaved()) return;
-    apply(event.matches ? 'dark' : 'light');
-  };
-  if (typeof media.addEventListener === 'function') {
-    media.addEventListener('change', onMediaChange);
-  } else if (typeof media.addListener === 'function') {
-    media.addListener(onMediaChange);
-  }
+  // البداية: الاختيار المحفوظ، وإلا الوضع النهاري (افتراضي).
+  apply(getSaved() || 'light');
 
   // التبديل اليدوي يحفظ اختيار المستخدم.
   toggles.forEach((button) => {
