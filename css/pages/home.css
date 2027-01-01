@@ -66,10 +66,6 @@
 .hero__grid {
   position: relative;
   z-index: 1;
-}
-
-.hero__grid {
-  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1090,19 +1086,15 @@ html[dir="ltr"] .contact__grid > * {
   animation: hero-fade-up 0.8s ease forwards 0.2s;
 }
 
+/* ===== Hero micro-interactions (entrance) ===== */
+
+/* الخط الأخضر أعلى العنوان: تمدد أفقي. */
 .hero__eyebrow::before,
 .hero__eyebrow::after {
   content: "";
   width: 26px;
   height: 1px;
   background: var(--palette-lime-500);
-}
-
-/* ===== Hero micro-interactions (entrance) ===== */
-
-/* الخط الأخضر أعلى العنوان: تمدد أفقي. */
-.hero__eyebrow::before,
-.hero__eyebrow::after {
   transform: scaleX(0);
   transform-origin: center;
   animation: hero-line-grow 0.6s ease forwards 0.1s;
@@ -1193,7 +1185,6 @@ html[dir="ltr"] .contact__grid > * {
   .hero__copy .display,
   .hero__elcom,
   .hero__eyebrow,
-  .hero__elcom,
   .hero__lead,
   .hero__scroll {
     opacity: 1;

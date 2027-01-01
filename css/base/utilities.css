@@ -17,24 +17,6 @@
   border: 0;
 }
 
-.skip-link {
-  position: fixed;
-  inset-block-start: 12px;
-  inset-inline-start: 12px;
-  z-index: var(--z-skip);
-  padding: 10px 18px;
-  border-radius: var(--radius-pill);
-  background: var(--palette-lime-500);
-  color: var(--palette-petrol-950);
-  font-weight: 600;
-  transform: translateY(-160%);
-  transition: transform var(--duration-fast) var(--ease-standard);
-}
-
-.skip-link:focus-visible {
-  transform: none;
-}
-
 .icon {
   width: 22px;
   height: 22px;
