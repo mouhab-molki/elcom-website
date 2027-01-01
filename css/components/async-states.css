@@ -96,11 +96,11 @@
 }
 
 .skeleton__line {
+  position: relative;
+  overflow: hidden;
   height: 14px;
   border-radius: var(--radius-xs);
-  background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: var(--skeleton-base);
 }
 
 .skeleton__line:nth-child(2) {
@@ -112,20 +112,30 @@
 }
 
 @keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
   100% {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
+}
+
+.skeleton__line::after,
+.skeleton-text::after,
+.media-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.4s ease-in-out infinite;
+  pointer-events: none;
 }
 
 /* هيكل تحميل متحرك (شبيه بالفيسبوك) على نصوص الصفحة أثناء التحميل. */
 .skeleton-text {
   /* !important حتى يُستبدل خلفية صناديق الأيقونات بخلفية الهيكل. */
-  background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%) !important;
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--skeleton-base) !important;
+  animation: none !important;
   border-radius: var(--radius-xs);
 }
 
@@ -137,11 +147,13 @@
 }
 
 /* إخفاء الزخارف (مثل خطّي العنوان الصغير) أثناء الهيكل. */
-.skeleton-text::before,
-.skeleton-text::after {
+.skeleton-text::before {
   opacity: 0 !important;
 }
 
+.skeleton-text::after {
+  opacity: 1 !important;
+}
 
 .demo-flag {
   display: inline-flex;
@@ -170,9 +182,7 @@
 .media-skeleton {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: var(--skeleton-base);
   border-radius: var(--radius-md);
 }
 
@@ -181,16 +191,20 @@
   background: transparent;
 }
 
+.media-skeleton.is-loaded::after {
+  animation: none;
+  display: none;
+}
+
 .media-skeleton > * {
   position: relative;
   z-index: 1;
 }
 
-/* خلفية متحركة خلف الصور المتأخرة أثناء تحميلها. */
+/* خلفية ثابتة خلف الصور المتأخرة (بدون shimmer لتجنّب non-composited). */
 img[loading="lazy"] {
-  background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: var(--skeleton-base);
+  animation: none;
 }
 
 img[loading="lazy"].is-loaded,
