@@ -1165,6 +1165,12 @@ html[dir="ltr"] .contact__grid > * {
 
 .hero__scroll-arrow {
   display: block;
+  width: 32px;
+  height: 32px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   animation: hero-scroll-bounce 1.6s ease-in-out infinite;
 }
 
