@@ -1085,6 +1085,9 @@ html[dir="ltr"] .contact__grid > * {
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--palette-lime-400);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: hero-fade-up 0.8s ease forwards 0.2s;
 }
 
 .hero__eyebrow::before,
@@ -1184,6 +1187,7 @@ html[dir="ltr"] .contact__grid > * {
   }
   .hero__copy .display,
   .hero__copy .display em,
+  .hero__eyebrow,
   .hero__elcom,
   .hero__lead,
   .hero__scroll {
