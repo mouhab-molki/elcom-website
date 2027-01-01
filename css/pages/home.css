@@ -1160,7 +1160,8 @@ html[dir="ltr"] .contact__grid > * {
   color: var(--color-dark-text-muted);
   opacity: 0;
   animation: hero-scroll-in 0.8s ease forwards 1.3s;
-  pointer-events: none;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .hero__scroll-arrow {
