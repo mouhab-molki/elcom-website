@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mouhab-molki.github.io/proj-x7k9-v2/sitemap.xml
