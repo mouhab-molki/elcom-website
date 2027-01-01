@@ -77,7 +77,7 @@ div[id] {
   place-items: center;
   border: none;
   border-radius: 50%;
-  background: var(--color-action);
+  background: #191c5f;
   color: var(--palette-white);
   box-shadow: var(--shadow-md, 0 6px 18px rgba(0, 0, 0, 0.18));
   cursor: pointer;
