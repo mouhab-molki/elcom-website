@@ -448,20 +448,24 @@
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero" id="top" aria-labelledby="hero-title" data-no-skeleton>
         <div class="container hero__grid">
           <div class="hero__copy">
             <p class="hero__eyebrow">الشركة السورية للتكنولوجيا</p>
             <h1 class="display" id="hero-title">
-              مزود خدمة الإنترنت <em>إلكم</em>
+              مزود خدمة الإنترنت <em class="hero__elcom">إلكم</em>
             </h1>
             <p class="hero__lead">
               يوفر مزود خدمة الإنترنت إلكم خدمات الإنترنت الثابت إضافة إلى
               مجموعة من الخدمات المتعلقة بها مثل خدمات التلفزيون الرقمي
-              والعناوين الثابتة، كما يقدم مزود خدمة الإنترنت إلكم مجموعة من
-              الخدمات التخصصية الأخرى.
+              والعناوين الثابتة، كما يقدم مجموعة من الخدمات التخصصية الأخرى.
             </p>
           </div>
+        </div>
+        <div class="hero__scroll" aria-hidden="true">
+          <svg class="hero__scroll-arrow" viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </div>
       </section>
 

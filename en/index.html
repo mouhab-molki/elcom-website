@@ -442,12 +442,12 @@
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero" id="top" aria-labelledby="hero-title" data-no-skeleton>
         <div class="container hero__grid">
           <div class="hero__copy">
             <p class="hero__eyebrow">Syrian Technology Company</p>
             <h1 class="display" id="hero-title">
-              <em>Elcom</em> Internet Service Provider
+              <em class="hero__elcom">Elcom</em> Internet Service Provider
             </h1>
             <p class="hero__lead">
               Elcom Internet Service Provider provides fixed Internet services
@@ -455,6 +455,11 @@
               as well as a range of specialized services.
             </p>
           </div>
+        </div>
+        <div class="hero__scroll" aria-hidden="true">
+          <svg class="hero__scroll-arrow" viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </div>
       </section>
 

@@ -1094,3 +1094,107 @@ html[dir="ltr"] .contact__grid > * {
   height: 1px;
   background: var(--palette-lime-500);
 }
+
+/* ===== Hero micro-interactions (entrance) ===== */
+
+/* الخط الأخضر أعلى العنوان: تمدد أفقي. */
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: hero-line-grow 0.6s ease forwards 0.1s;
+}
+
+@keyframes hero-line-grow {
+  to { transform: scaleX(1); }
+}
+
+/* العنوان الرئيسي: ظهور Fade-up. */
+.hero__copy .display {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-fade-up 0.9s ease forwards 0.3s;
+}
+
+@keyframes hero-fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* كلمة «إلكم»: reveal بطيء من اليمين إلى اليسار (بدون وميض/انعكاس). */
+.hero__copy .display em,
+.hero__elcom {
+  display: inline-block;
+  position: relative;
+  color: var(--palette-lime-500);
+  font-size: 0.88em;
+  opacity: 0;
+  transform: translateX(20px);
+  animation: hero-elcom-reveal 1.2s ease forwards 0.6s;
+}
+
+@keyframes hero-elcom-reveal {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* الوصف أسفل العنوان: Fade-up بفاصل. */
+.hero__lead {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: hero-fade-up 0.8s ease forwards 0.9s;
+}
+
+/* مؤشر التمرير. */
+.hero__scroll {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark-text-muted);
+  opacity: 0;
+  animation: hero-scroll-in 0.8s ease forwards 1.3s;
+  pointer-events: none;
+}
+
+.hero__scroll-arrow {
+  display: block;
+  animation: hero-scroll-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-in {
+  0% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes hero-scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow::before,
+  .hero__eyebrow::after {
+    transform: scaleX(1);
+    animation: none;
+  }
+  .hero__copy .display,
+  .hero__copy .display em,
+  .hero__elcom,
+  .hero__lead,
+  .hero__scroll {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .hero__scroll {
+    transform: translateX(-50%);
+  }
+  .hero__scroll-arrow {
+    animation: none;
+  }
+}
