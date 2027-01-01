@@ -46,23 +46,6 @@
   opacity: 0.85;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 0;
-  transform: translate(-50%, -50%);
-  width: min(46vw, 520px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(148, 214, 10, 0.22);
-  box-shadow:
-    0 0 0 46px rgba(148, 214, 10, 0.04),
-    0 0 0 92px rgba(148, 214, 10, 0.025);
-  pointer-events: none;
-}
-
 .hero__ripple {
   position: absolute;
   width: 0;
