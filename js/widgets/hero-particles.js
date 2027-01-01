@@ -32,7 +32,7 @@ export function initHeroParticles() {
   // إنشاء نقاط الجسيمات بعدد يتناسب مع مساحة الهيرو ونوع الجهاز.
   const buildPts = () => {
     if (pts.length) return;
-    const N = mobile ? Math.min(48, Math.floor((w * h) / 16000)) : Math.min(70, Math.floor((w * h) / 15000));
+    const N = mobile ? Math.min(48, Math.floor((w * h) / 16000)) : Math.min(50, Math.floor((w * h) / 20000));
     for (let i = 0; i < N; i++) {
       pts.push({
         x: Math.random() * (w || 1),
@@ -77,8 +77,8 @@ export function initHeroParticles() {
       for (let j = i + 1; j < pts.length; j++) {
         const a = pts[i], b = pts[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < (mobile ? 90 : 120)) {
-          ctx.globalAlpha = 1 - d / 120;
+        if (d < (mobile ? 90 : 100)) {
+          ctx.globalAlpha = 1 - d / 100;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
