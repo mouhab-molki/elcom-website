@@ -90,7 +90,7 @@
 
 .hero__copy .display em {
   font-style: normal;
-  color: var(--palette-lime-400);
+  color: var(--palette-lime-500);
 }
 
 .hero__lead {
@@ -1123,11 +1123,9 @@ html[dir="ltr"] .contact__grid > * {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* كلمة «إلكم»: reveal بطيء من اليمين إلى اليسار (بدون وميض/انعكاس). */
-.hero__copy .display em,
+/* كلمة «إلكم»: reveal من اليمين إلى اليسار. */
 .hero__elcom {
   display: inline-block;
-  position: relative;
   color: var(--palette-lime-500);
   font-size: 0.88em;
   opacity: 0;
@@ -1193,7 +1191,7 @@ html[dir="ltr"] .contact__grid > * {
     animation: none;
   }
   .hero__copy .display,
-  .hero__copy .display em,
+  .hero__elcom,
   .hero__eyebrow,
   .hero__elcom,
   .hero__lead,
