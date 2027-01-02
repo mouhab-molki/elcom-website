@@ -899,17 +899,9 @@ html[dir="ltr"] .contact__grid > * {
 }
 
 /* الوضع الليلي يعيد مظهر قسم التواصل الداكن. */
-:root[data-theme="dark"] .contact-channels {
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--color-dark-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-dark-border);
-}
-
 :root[data-theme="dark"] .contact-channel {
-  border: 0;
-  border-radius: 0;
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-md);
   background: #11163F;
 }
 
