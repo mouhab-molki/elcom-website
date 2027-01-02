@@ -18,11 +18,14 @@
   --palette-offwhite: #f7f9fb;
   --palette-mist-050: #f5f8fa;
   --palette-mist-100: #eaf1f6;
+  --palette-mist-150: #f1f6fa;
   --palette-ink-900: #0b1b29;
   --palette-ink-700: #2a3f50;
   --palette-ink-500: #5b6b7a;
   --palette-line: #dbe4ec;
   --palette-line-strong: #c3d1dd;
+  --palette-line-card: #d5e2ec;
+  --palette-table-line: #dce6ee;
   --palette-error: #b42318;
   --palette-success: #2f855a;
 
@@ -31,6 +34,11 @@
   --color-page-alt: var(--palette-mist-100);
   --color-surface: var(--palette-mist-050);
   --color-surface-muted: var(--palette-mist-100);
+  --color-card: var(--palette-mist-150);
+  --color-card-on-white: #eff5f9;
+  --color-border-card: var(--palette-line-card);
+  --color-table-head: var(--palette-mist-100);
+  --color-table-border: var(--palette-table-line);
   --color-text: var(--palette-ink-900);
   --color-text-secondary: var(--palette-ink-700);
   --color-text-muted: var(--palette-ink-500);
@@ -43,7 +51,7 @@
   --color-accent-ink: var(--palette-petrol-950);
   --color-error: var(--palette-error);
   --color-success: var(--palette-success);
-  --color-row-hover: #f8fbfd;
+  --color-row-hover: #e8f0f5;
   --focus-ring: var(--palette-blue-600);
   --focus-ring-width: 2px;
 

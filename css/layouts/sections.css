@@ -9,7 +9,24 @@
 }
 
 .section--white {
-  background: var(--color-surface);
+  background: var(--color-card);
+}
+
+/* بطاقات أقسام الصفحة الرئيسية: أفتح قليلاً من القسم الذي تحتويه. */
+.info-card,
+.recharge,
+.points__panel {
+  border-color: var(--color-border-card);
+}
+
+.section--light .info-card,
+.section--light .recharge,
+.section--light .points__panel {
+  background: var(--color-card);
+}
+
+.section--white .info-card {
+  background: var(--color-card-on-white);
 }
 
 .section--dark {

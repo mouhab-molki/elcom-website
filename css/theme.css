@@ -45,6 +45,11 @@
   --color-page-alt: #151A45;
   --color-surface: #171D46;
   --color-surface-muted: #1B214C;
+  --color-card: var(--color-surface);
+  --color-card-on-white: var(--color-surface);
+  --color-border-card: var(--color-border);
+  --color-table-head: var(--color-surface);
+  --color-table-border: var(--color-border);
   --color-text: #EEF2FF;
   --color-text-secondary: #C2CAE0;
   --color-text-muted: #929DBD;
@@ -60,6 +65,11 @@
 
 :root[data-theme="dark"] .section--white {
   background: var(--color-page-alt);
+}
+
+:root[data-theme="dark"] .recharge,
+:root[data-theme="dark"] .points__panel {
+  background: var(--color-page);
 }
 
 /* تعديلات المكونات للوضع الليلي */

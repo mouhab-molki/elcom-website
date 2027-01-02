@@ -433,8 +433,7 @@
   height: 100%;
   padding: clamp(18px, 2.2vw, 26px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: var(--color-page);
+  border: 1px solid var(--color-border-card);
 }
 
 .recharge__title {
@@ -737,8 +736,7 @@ ol.timeline {
 .points__panel {
   padding: clamp(16px, 2.4vw, 28px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: var(--color-page);
+  border: 1px solid var(--color-border-card);
 }
 
 .points__panel-head {
@@ -800,7 +798,7 @@ ol.timeline {
 .contact {
   position: relative;
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--color-card);
   color: var(--color-text);
 }
 
@@ -842,11 +840,11 @@ html[dir="ltr"] .contact__grid > * {
 .contact-channels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: var(--color-border);
+  gap: var(--space-3);
+}
+
+.contact-channel--wide {
+  grid-column: 1 / -1;
 }
 
 
@@ -856,7 +854,9 @@ html[dir="ltr"] .contact__grid > * {
   grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 12px;
   padding: 18px;
-  background: var(--palette-mist-100);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-md);
+  background: var(--color-card-on-white);
 }
 
 .contact-channel__icon {
@@ -900,11 +900,16 @@ html[dir="ltr"] .contact__grid > * {
 
 /* الوضع الليلي يعيد مظهر قسم التواصل الداكن. */
 :root[data-theme="dark"] .contact-channels {
-  border-color: var(--color-dark-border);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
   background: var(--color-dark-border);
 }
 
 :root[data-theme="dark"] .contact-channel {
+  border: 0;
+  border-radius: 0;
   background: #11163F;
 }
 
@@ -920,10 +925,6 @@ html[dir="ltr"] .contact__grid > * {
 :root[data-theme="dark"] .contact-channel__icon {
   background: rgba(148, 214, 10, 0.12);
   color: var(--palette-lime-400);
-}
-
-.contact-channel--wide {
-  grid-column: 1 / -1;
 }
 
 /* التجاوب مع الشاشات */

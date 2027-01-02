@@ -120,9 +120,9 @@
   position: sticky;
   inset-block-start: calc(var(--header-height) + 24px);
   padding: 14px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-card);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-card);
 }
 
 .page-nav__title {
@@ -398,9 +398,9 @@ body[data-page="about"] .content-block + .content-block {
   gap: 6px;
   align-content: start;
   padding: clamp(18px, 2vw, 24px);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-card);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-card);
 }
 
 .info-card__icon {
@@ -547,9 +547,9 @@ body[data-page="about"] .content-block + .content-block {
 .tool-panel {
   margin-top: var(--space-5);
   padding: clamp(18px, 2.4vw, 28px);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-card);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  background: var(--color-card);
 }
 
 .tool-panel__head {
@@ -625,9 +625,9 @@ body[data-page="about"] .content-block + .content-block {
   gap: 12px;
   margin-bottom: var(--space-5);
   padding: 18px 20px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-card);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-card);
 }
 
 .faq-intro-card .icon {
@@ -678,7 +678,7 @@ body[data-page="about"] .content-block + .content-block {
 
 .accordion__body .table-wrap {
   margin-top: var(--space-3);
-  background: var(--color-surface);
+  background: var(--color-card);
 }
 
 .accordion__body .data-table {
@@ -707,9 +707,9 @@ body[data-page="about"] .content-block + .content-block {
 
 .contact-panel {
   padding: clamp(20px, 2.6vw, 30px);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-card);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  background: var(--color-card);
 }
 
 .contact-panel h2 {
