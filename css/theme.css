@@ -60,6 +60,8 @@
   --color-accent: #94D60A;
   --color-accent-strong: #A9E42F;
   --color-row-hover: #202653;
+  --color-highlight-bg: #2a3718;
+  --color-highlight-border: rgba(169, 228, 47, 0.35);
   --focus-ring: #A9E42F;
 }
 
